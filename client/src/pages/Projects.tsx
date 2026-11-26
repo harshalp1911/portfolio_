@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useQuery } from 'react-query';
 import { projectsAPI, analyticsAPI } from '../services/api';
+import { demoLink, githubLink } from '../types';
 
 const Projects: React.FC = () => {
   const [filter, setFilter] = useState<string>('all');
@@ -110,9 +111,9 @@ const Projects: React.FC = () => {
 
               <div className="flex items-center justify-between pt-4 border-t border-gray-200 dark:border-gray-700">
                 <div className="flex gap-4">
-                  {project.demoUrl && (
+                  {demoLink(project) && (
                     <a
-                      href={project.demoUrl}
+                      href={demoLink(project)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#EF6461] hover:text-[#ff8a87] font-medium"
@@ -121,9 +122,9 @@ const Projects: React.FC = () => {
                       Demo →
                     </a>
                   )}
-                  {project.githubUrl && (
+                  {githubLink(project) && (
                     <a
-                      href={project.githubUrl}
+                      href={githubLink(project)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#EF6461] hover:text-[#ff8a87] font-medium"

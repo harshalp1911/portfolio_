@@ -5,12 +5,22 @@ export interface Project {
   imageUrl: string;
   demoUrl?: string;
   githubUrl?: string;
+  showDemo?: boolean;
+  showGithub?: boolean;
+  order?: number;
   technologies: string[];
   featured: boolean;
   views: number;
   createdAt: string;
   updatedAt: string;
 }
+
+// Projects saved before the checkboxes existed have no flag: show the button if its link is filled
+export const demoLink = (project: Project): string | undefined =>
+  (project.showDemo ?? true) && project.demoUrl ? project.demoUrl : undefined;
+
+export const githubLink = (project: Project): string | undefined =>
+  (project.showGithub ?? true) && project.githubUrl ? project.githubUrl : undefined;
 
 export interface Post {
   _id: string;

@@ -6,6 +6,9 @@ import Analytics from '../models/Analytics';
 export const getAllProjects = async (req: Request, res: Response): Promise<void> => {
   try {
     const projects = await Project.find().sort({ createdAt: -1 });
+    // Numbered projects first (1, 2, ...), then unnumbered ones newest first; the sort is stable
+    const position = (order?: number) => (order && order > 0 ? order : Infinity);
+    projects.sort((a, b) => position(a.order) - position(b.order));
     res.json(projects);
   } catch (error) {
     res.status(500).json({ message: 'Server error', error });

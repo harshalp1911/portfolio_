@@ -6,6 +6,9 @@ export interface IProject extends Document {
   imageUrl: string;
   demoUrl?: string;
   githubUrl?: string;
+  showDemo?: boolean;
+  showGithub?: boolean;
+  order: number;
   technologies: string[];
   featured: boolean;
   views: number;
@@ -34,6 +37,14 @@ const ProjectSchema: Schema = new Schema({
   githubUrl: {
     type: String,
     trim: true
+  },
+  // Not set on projects saved before these existed: those show a button whenever its link is filled
+  showDemo: Boolean,
+  showGithub: Boolean,
+  // 1 shows first; 0 means unnumbered, shown after the numbered ones
+  order: {
+    type: Number,
+    default: 0
   },
   technologies: [{
     type: String,

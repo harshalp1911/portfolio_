@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from 'react-query';
 import { projectsAPI, skillsAPI, contentAPI, experienceAPI, educationAPI, settingsAPI, resumeAPI, contactAPI } from '../services/api';
+import { demoLink, githubLink } from '../types';
 import ResumeModal from '../components/ResumeModal';
 import RubiksCube from '../components/RubiksCube';
 import ProjectCarousel from '../components/ProjectCarousel';
@@ -228,12 +229,12 @@ const Home: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity duration-300" />
                     <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-2 group-hover:translate-y-0 group-focus-within:translate-y-0 opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:translate-y-0 [@media(hover:none)]:opacity-100 transition-all duration-300">
                       <div className="flex gap-2">
-                        {project.demoUrl && (
-                          <a href={project.demoUrl} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
+                        {demoLink(project) && (
+                          <a href={demoLink(project)} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
                             className="px-3 py-1.5 bg-[#EF6461] text-white text-xs rounded-lg font-medium hover:bg-[#ff8a87] transition-colors">Live Demo</a>
                         )}
-                        {project.githubUrl && (
-                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
+                        {githubLink(project) && (
+                          <a href={githubLink(project)} target="_blank" rel="noopener noreferrer" onClick={e => e.stopPropagation()}
                             className="px-3 py-1.5 bg-white/20 backdrop-blur-sm text-white text-xs rounded-lg font-medium border border-white/30 hover:bg-white/30 transition-colors">GitHub</a>
                         )}
                       </div>

@@ -17,8 +17,11 @@ const ProjectManager: React.FC = () => {
     imageUrl: '',
     demoUrl: '',
     githubUrl: '',
+    showDemo: false,
+    showGithub: false,
     technologies: '',
     featured: false,
+    order: 0,
   });
 
   const createMutation = useMutation(projectsAPI.create, {
@@ -73,6 +76,11 @@ const ProjectManager: React.FC = () => {
       return;
     }
 
+    if ((formData.showDemo && !formData.demoUrl.trim()) || (formData.showGithub && !formData.githubUrl.trim())) {
+      setError('Add a link for each button you ticked');
+      return;
+    }
+
     const data = {
       ...formData,
       technologies: formData.technologies.split(',').map((t) => t.trim()).filter(t => t),
@@ -94,8 +102,11 @@ const ProjectManager: React.FC = () => {
       imageUrl: project.imageUrl,
       demoUrl: project.demoUrl || '',
       githubUrl: project.githubUrl || '',
+      showDemo: project.showDemo ?? !!project.demoUrl,
+      showGithub: project.showGithub ?? !!project.githubUrl,
       technologies: project.technologies.join(', '),
       featured: project.featured,
+      order: project.order || 0,
     });
   };
 
@@ -133,8 +144,11 @@ const ProjectManager: React.FC = () => {
       imageUrl: '',
       demoUrl: '',
       githubUrl: '',
+      showDemo: false,
+      showGithub: false,
       technologies: '',
       featured: false,
+      order: 0,
     });
   };
 
@@ -201,23 +215,62 @@ const ProjectManager: React.FC = () => {
 
           <div className="grid md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium mb-2">Demo URL</label>
-              <input
-                type="url"
-                value={formData.demoUrl}
-                onChange={(e) => setFormData({ ...formData, demoUrl: e.target.value })}
-                className="input"
-              />
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="checkbox"
+                  id="showDemo"
+                  checked={formData.showDemo}
+                  onChange={(e) => setFormData({ ...formData, showDemo: e.target.checked })}
+                  className="w-4 h-4"
+                />
+                <label htmlFor="showDemo" className="text-sm font-medium">Show Live Demo button</label>
+              </div>
+              {formData.showDemo && (
+                <input
+                  type="url"
+                  value={formData.demoUrl}
+                  onChange={(e) => setFormData({ ...formData, demoUrl: e.target.value })}
+                  className="input"
+                  placeholder="https://..."
+                  required
+                />
+              )}
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2">GitHub URL</label>
-              <input
-                type="url"
-                value={formData.githubUrl}
-                onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
-                className="input"
-              />
+              <div className="flex items-center gap-2 mb-2">
+                <input
+                  type="checkbox"
+                  id="showGithub"
+                  checked={formData.showGithub}
+                  onChange={(e) => setFormData({ ...formData, showGithub: e.target.checked })}
+                  className="w-4 h-4"
+                />
+                <label htmlFor="showGithub" className="text-sm font-medium">Show GitHub button</label>
+              </div>
+              {formData.showGithub && (
+                <input
+                  type="url"
+                  value={formData.githubUrl}
+                  onChange={(e) => setFormData({ ...formData, githubUrl: e.target.value })}
+                  className="input"
+                  placeholder="https://github.com/..."
+                  required
+                />
+              )}
             </div>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-2">
+              Order <span className="text-gray-400 font-normal">(1 shows first; 0 shows after the numbered ones)</span>
+            </label>
+            <input
+              type="number"
+              min={0}
+              value={formData.order}
+              onChange={(e) => setFormData({ ...formData, order: parseInt(e.target.value) || 0 })}
+              className="input md:w-40"
+            />
           </div>
 
           <div>
@@ -269,7 +322,10 @@ const ProjectManager: React.FC = () => {
         {projects.map((project: any) => (
           <div key={project._id} className="card">
             <img src={project.imageUrl} alt={project.title} className="w-full h-48 object-cover rounded-lg mb-4" />
-            <h3 className="text-lg font-bold mb-2">{project.title}</h3>
+            <h3 className="text-lg font-bold mb-2">
+              {project.order > 0 && <span className="text-primary-600 mr-2">#{project.order}</span>}
+              {project.title}
+            </h3>
             <p className="text-sm text-gray-600 dark:text-gray-400 mb-3">{project.description}</p>
             <div className="flex flex-wrap gap-2 mb-3">
               {project.technologies.map((tech: string) => (
