@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 // Must match the gap-7 class on the scrolling row
 const GAP_PX = 28;
@@ -22,15 +22,18 @@ const ProjectCarousel: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const rowRef = useRef<HTMLDivElement>(null);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
+  // When every card fits there's nothing to scroll, so centre them instead of leaving a gap on the right
+  const [allFit, setAllFit] = useState(false);
 
   const updateArrows = useCallback(() => {
     const row = rowRef.current;
     if (!row) return;
     setCanScrollLeft(row.scrollLeft > 1);
     setCanScrollRight(row.scrollLeft + row.clientWidth < row.scrollWidth - 1);
+    setAllFit(row.scrollWidth <= row.clientWidth + 1);
   }, []);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const row = rowRef.current;
     if (!row) return;
     updateArrows();
@@ -53,7 +56,7 @@ const ProjectCarousel: React.FC<{ children: React.ReactNode }> = ({ children }) 
   return (
     <div className="relative group/carousel">
       <Arrow direction="left" visible={canScrollLeft} onClick={() => scrollByOneCard(-1)} />
-      <div ref={rowRef} className="flex gap-7 overflow-x-auto snap-x snap-mandatory scrollbar-hide py-3 -my-3">
+      <div ref={rowRef} className={`flex gap-7 ${allFit ? 'justify-center' : ''} overflow-x-auto snap-x snap-mandatory scrollbar-hide py-3 -my-3`}>
         {children}
       </div>
       <Arrow direction="right" visible={canScrollRight} onClick={() => scrollByOneCard(1)} />
