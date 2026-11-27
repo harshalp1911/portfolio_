@@ -20,7 +20,6 @@ const ProjectManager: React.FC = () => {
     showDemo: false,
     showGithub: false,
     technologies: '',
-    featured: false,
     order: 0,
   });
 
@@ -105,7 +104,6 @@ const ProjectManager: React.FC = () => {
       showDemo: project.showDemo ?? !!project.demoUrl,
       showGithub: project.showGithub ?? !!project.githubUrl,
       technologies: project.technologies.join(', '),
-      featured: project.featured,
       order: project.order || 0,
     });
   };
@@ -147,7 +145,6 @@ const ProjectManager: React.FC = () => {
       showDemo: false,
       showGithub: false,
       technologies: '',
-      featured: false,
       order: 0,
     });
   };
@@ -285,19 +282,6 @@ const ProjectManager: React.FC = () => {
             {formData.imageUrl && (
               <img src={formData.imageUrl} alt="Preview" className="mt-2 h-32 rounded" />
             )}
-          </div>
-
-          <div className="flex items-center gap-2">
-            <input
-              type="checkbox"
-              id="featured"
-              checked={formData.featured}
-              onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-              className="w-4 h-4"
-            />
-            <label htmlFor="featured" className="text-sm font-medium">
-              Featured Project
-            </label>
           </div>
 
           <div className="flex gap-3">

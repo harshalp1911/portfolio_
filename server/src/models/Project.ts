@@ -10,7 +10,6 @@ export interface IProject extends Document {
   showGithub?: boolean;
   order: number;
   technologies: string[];
-  featured: boolean;
   views: number;
   createdAt: Date;
   updatedAt: Date;
@@ -50,10 +49,6 @@ const ProjectSchema: Schema = new Schema({
     type: String,
     trim: true
   }],
-  featured: {
-    type: Boolean,
-    default: false
-  },
   views: {
     type: Number,
     default: 0

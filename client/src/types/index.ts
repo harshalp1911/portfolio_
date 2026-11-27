@@ -9,7 +9,6 @@ export interface Project {
   showGithub?: boolean;
   order?: number;
   technologies: string[];
-  featured: boolean;
   views: number;
   createdAt: string;
   updatedAt: string;

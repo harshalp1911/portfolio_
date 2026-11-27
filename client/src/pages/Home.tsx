@@ -58,7 +58,7 @@ const Home: React.FC = () => {
   };
   const sortedSkillCategories = (Object.entries(skills?.data || {}) as [string, any[]][])
     .sort(([a], [b]) => orderOf(a) - orderOf(b));
-  const featuredProjects  = projects?.data?.filter((p: any) => p.featured) || [];
+  const featuredProjects  = projects?.data || [];
   const hero              = heroContent?.data?.data?.hero  || {};
   const about             = aboutContent?.data?.data?.about || {};
   const experienceList: any[] = experiences?.data?.data ?? [];
@@ -256,13 +256,8 @@ const Home: React.FC = () => {
             ))}
             </ProjectCarousel>
           ) : (
-            <p className="text-center text-gray-400 py-16">No featured projects yet.</p>
+            <p className="text-center text-gray-400 py-16">No projects yet.</p>
           )}
-          <div className="text-center mt-10">
-            <Link to="/projects" className="text-sm text-gray-400 hover:text-[#EF6461] transition-colors inline-flex items-center gap-1 group">
-              View All <span className="group-hover:translate-x-1 transition-transform inline-block">→</span>
-            </Link>
-          </div>
         </div>
       </section>
 
